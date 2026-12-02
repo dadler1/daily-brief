@@ -1,0 +1,5 @@
+out/
+feedback/
+.claude/
+__pycache__/
+data/

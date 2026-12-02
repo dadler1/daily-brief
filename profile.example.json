@@ -1,0 +1,34 @@
+{
+  "summary": "Example reader: a mobile developer in Lisbon exploring a move into developer relations, building a small cozy farming game in Unity on weekends, and using AI coding assistants daily.",
+  "lanes": [
+    {
+      "id": "careers",
+      "name": "Developer careers",
+      "short": "Careers",
+      "weight": 1.2,
+      "topics": ["developer relations hiring", "European tech job market", "remote work policies", "salary transparency laws"],
+      "sources": ["ec.europa.eu/eurostat", "hiringlab.org", "stackoverflow.blog", "news.crunchbase.com"]
+    },
+    {
+      "id": "ai",
+      "name": "AI coding tools",
+      "short": "AI",
+      "weight": 1.1,
+      "topics": ["AI coding assistant releases", "agent frameworks", "practical research papers on code generation"],
+      "sources": ["anthropic.com/news", "openai.com/news", "github.blog", "simonwillison.net", "arxiv.org"]
+    },
+    {
+      "id": "unity",
+      "name": "Unity and cozy games",
+      "short": "Unity",
+      "weight": 0.9,
+      "topics": ["Unity releases and pricing", "cozy and farming game market", "Steam wishlists and discovery"],
+      "sources": ["unity.com/blog", "gamedeveloper.com", "store.steampowered.com/news", "howtomarketagame.com"]
+    }
+  ],
+  "explore_slots": 1,
+  "items_per_issue": [10, 14],
+  "candidate_topics": [],
+  "muted_topics": [],
+  "focus_notes": []
+}

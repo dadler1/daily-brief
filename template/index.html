@@ -1,0 +1,269 @@
+<title>Daily Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: a morning instrument reading, calm and dense
+   IDEA a precision gauge: every story is a reading placed on one relevance scale
+   PICTURE the signal scale, four lane tracks with each story a marker at its score, the top three in orange
+   COLOUR aluminium ground, black ink, orange pointer for what matters; night is graphite
+   TYPE Geist 600 for titles and figures, Geist 400 for text
+   LAYOUT laptop: title and must-knows across the top, full-width scale beneath, then cards in two columns; phone: title, scale, must-knows, cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0b0b0c,#ececee);--mute:light-dark(#55575c,#a2a4aa);--rule:light-dark(#c9cbcf,#33353a);--hot:#ff4f00;--hotink:light-dark(#c23b00,#ff7a3d);--ok:light-dark(#0f7b45,#4cc88a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0}
+h2{font-size:22px;letter-spacing:-.01em;font-weight:600;margin:0 0 14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:end}
+.meta{color:var(--mute);margin-top:10px}
+.must{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.must li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--rule);padding-top:8px}
+.must b{color:var(--hotink);font-variant-numeric:tabular-nums}
+.must button{all:unset;cursor:pointer;font-weight:500}
+.must button:hover,.must button:focus-visible{text-decoration:underline}
+.scale{background:var(--panel);border:1px solid var(--rule);border-radius:6px;margin-top:22px}
+.fig{position:relative;height:290px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Geist,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.mk{cursor:pointer}
+.mk:hover circle,.mk:focus circle{stroke-width:3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:20px;padding:6px 14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.card.hot{border-color:var(--hot)}
+.card.flash{outline:3px solid var(--hot)}
+.lane{font-size:14px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.card h3{font-size:19px;line-height:1.25;margin:0;font-weight:600}
+.card p{margin:0}
+.why{border-left:3px solid var(--hot);padding-left:12px}
+.num{display:flex;gap:10px;align-items:baseline}
+.num strong{font-size:30px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.num span{color:var(--mute);font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.flow span{border:1px solid var(--rule);border-radius:4px;padding:3px 8px;background:var(--bg)}
+.flow i{font-style:normal;color:var(--hotink)}
+.src{font-size:14px;color:var(--mute)}
+.tier{border:1px solid var(--rule);border-radius:4px;padding:1px 6px;margin-left:6px}
+.act{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.act input{width:20px;height:20px;margin-top:2px;accent-color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:inherit;font-size:14px;min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ans{font-size:15px;white-space:pre-wrap;background:var(--bg);border-radius:4px;padding:10px 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.spark{position:relative;height:70px;margin-top:6px}
+.spark svg{position:absolute;inset:0;width:100%;height:100%}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.q{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:500}
+.q .row .btn{flex:1 1 200px;text-align:left}
+.q .btn.right{border-color:var(--ok);color:var(--ok)}
+.q .btn.wrong{border-color:var(--bad);color:var(--bad)}
+textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:4px;padding:10px;background:var(--panel);color:var(--ink);min-height:110px}
+.note{color:var(--mute);font-size:14px}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:500}
+.empty{color:var(--mute);font-size:15px}
+@media(max-width:900px){.top,.split{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card{transition:outline-color .3s}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="title">Daily Brief</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+    <ol class="must" id="must" aria-label="Today's must-knows"></ol>
+  </div>
+  <div class="scale">
+    <div class="fig" id="fig" role="img" aria-label="Relevance scale: each story placed by lane and relevance score"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<main>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="cards" id="cards"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 id="kpiH">The numbers behind today</h2>
+    <div class="kpis" id="kpis"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div>
+      <h2>Recall check</h2>
+      <div id="quiz"></div>
+    </div>
+    <div>
+      <h2>What are you focused on this week?</h2>
+      <p class="note" style="margin-top:-6px">Tomorrow's run reads this and steers the topics.</p>
+      <form id="focusF"><textarea id="focus" placeholder="New project, interviews this week, a tool you're evaluating"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" type="submit">Save focus</button><span class="note" id="focusS" aria-live="polite"></span></div></form>
+      <h2 style="margin-top:28px">Past issues</h2>
+      <div id="arch"></div>
+    </div>
+  </div></section>
+
+  <footer class="band"><div class="wrap note" id="foot">Votes, ticks and quiz answers are private to you and tune tomorrow's issue.</div></footer>
+</main>
+
+<script type="application/json" id="data">__ISSUE_JSON__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const key=s=>String(s).replace(/[^A-Za-z0-9_\-]/g,'-').slice(0,180);
+const lanes=D.lanes||[];
+const laneName=id=>(lanes.find(l=>l.id===id)||{}).name||id;
+const items=(D.items||[]).slice().sort((a,b)=>(b.score||0)-(a.score||0));
+const top3=D.top3&&D.top3.length?D.top3:items.slice(0,3).map(i=>i.id);
+const state={fb:{},act:{},quiz:{},filter:'all'};
+let db=null,uid=null,sample=null;
+
+const d=new Date(D.date+'T12:00:00');
+$('meta').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+', issue '+(D.edition||1)+', about '+Math.max(4,Math.round(items.length*0.9))+' min read';
+
+$('must').innerHTML=top3.map((id,i)=>{const it=items.find(x=>x.id===id);return it?`<li><b>${i+1}</b><button data-go="${esc(id)}">${esc(it.headline)}</button></li>`:''}).join('');
+
+const fig=$('fig');
+const drawScale=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,L=W<520?92:150,R=24,T=30,B=34;
+  const lh=(H-T-B)/Math.max(1,lanes.length);
+  const x=s=>L+(W-L-R)*(Math.max(0,Math.min(100,s))/100);
+  let g='';
+  for(let t=0;t<=100;t+=W<520?25:10){g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T-6}" y2="${H-B}" stroke="var(--rule)" stroke-width="${t%50?1:1.5}"/><text x="${x(t)}" y="${H-B+20}" text-anchor="middle">${t}</text>`}
+  g+=`<text x="${W-R}" y="${T-12}" text-anchor="end" fill="var(--mute)">more relevant to you</text>`;
+  lanes.forEach((ln,i)=>{const y=T+lh*i+lh/2;
+    g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="${1+Math.min(3,(ln.weight||1))}" opacity=".35"/>`;
+    g+=`<text x="8" y="${y+4}" font-weight="600">${esc(W<520?(ln.short||ln.name):ln.name)}</text>`;
+    const its=items.filter(it=>it.lane===ln.id);
+    its.forEach((it,j)=>{const hot=top3.includes(it.id),cx=x(it.score||0),cy=y+((j%2)?-1:1)*(its.length>1?7:0);
+      g+=`<g class="mk" tabindex="0" data-go="${esc(it.id)}"><title>${esc(it.headline)} (${it.score})</title><circle cx="${cx}" cy="${cy}" r="${hot?9:7}" fill="${it.explore?'var(--panel)':hot?'var(--hot)':'var(--ink)'}" stroke="${hot?'var(--hot)':'var(--ink)'}" stroke-width="2"/></g>`;
+      if(hot&&W>=520)g+=`<text x="${cx}" y="${cy-14}" text-anchor="${cx>W-160?'end':'middle'}" fill="var(--hotink)">${top3.indexOf(it.id)+1}</text>`;
+    });
+  });
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+};
+const figRO=new ResizeObserver(drawScale);figRO.observe(fig);
+
+$('chips').innerHTML=[{id:'all',name:'All lanes'}].concat(lanes).map(l=>`<button class="chip" data-f="${esc(l.id)}" aria-pressed="${l.id==='all'}">${esc(l.name)}</button>`).join('');
+
+const card=it=>{
+  const hot=top3.includes(it.id),u=safeUrl(it.source&&it.source.url),k=key(it.id),fb=state.fb[k]||{};
+  const flow=it.diagram&&it.diagram.steps?`<div class="flow">${it.diagram.steps.map(s=>`<span>${esc(s)}</span>`).join('<i>→</i>')}</div>`:'';
+  const num=it.key_number&&it.key_number.value?`<div class="num"><strong>${esc(it.key_number.value)}</strong><span>${esc(it.key_number.label)}</span></div>`:'';
+  return `<article class="card${hot?' hot':''}" id="c-${esc(k)}" data-lane="${esc(it.lane)}">
+  <div class="lane"><span>${esc(laneName(it.lane))}</span>${it.explore?'<span>explore</span>':''}<span>relevance ${esc(it.score)}</span></div>
+  <h3>${esc(it.headline)}</h3>${num}<p>${esc(it.summary)}</p>
+  <p class="why"><b>Why it matters to you.</b> ${esc(it.why)}</p>${flow}
+  <div class="src">${u?`<a href="${esc(u)}">${esc(it.source.name)}</a>`:esc(it.source&&it.source.name)}<span class="tier">${esc(it.source&&it.source.tier)}</span> ${esc(it.published||'')}</div>
+  ${it.action?`<label class="act"><input type="checkbox" data-act="${esc(k)}" ${state.act[k]?'checked':''}><span><b>${esc(it.action.type)}:</b> ${esc(it.action.text)}</span></label>`:''}
+  <div class="row">
+    <button class="btn" data-v="1" data-k="${esc(k)}" aria-pressed="${fb.vote===1}">Useful</button>
+    <button class="btn" data-v="-1" data-k="${esc(k)}" aria-pressed="${fb.vote===-1}">Not for me</button>
+    <button class="btn" data-m="more" data-k="${esc(k)}" aria-pressed="${fb.more==='more'}">More like this</button>
+    <button class="btn" data-m="less" data-k="${esc(k)}" aria-pressed="${fb.more==='less'}">Less like this</button>
+  </div>
+  <div class="row" data-ask-row="${esc(k)}" hidden>
+    <button class="btn" data-ask="explain" data-k="${esc(k)}">Explain this simply</button>
+    <button class="btn" data-ask="apply" data-k="${esc(k)}">How does this affect my projects?</button>
+  </div>
+  <div class="ans" data-out="${esc(k)}" hidden aria-live="polite"></div>
+</article>`;
+};
+const renderCards=()=>{
+  const list=items.filter(it=>state.filter==='all'||it.lane===state.filter);
+  $('cards').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No stories in this lane today.</p>';
+  if(sample)document.querySelectorAll('[data-ask-row]').forEach(r=>r.hidden=false);
+};
+
+const kpis=D.kpis||[];
+const drawSparks=()=>{document.querySelectorAll('.spark').forEach(el=>{
+  const kp=kpis[+el.dataset.i],pts=(kp.points||[]).filter(p=>typeof p.v==='number');if(pts.length<2){el.innerHTML='';return}
+  const W=el.clientWidth,H=el.clientHeight,P=6,vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1;
+  const xy=pts.map((p,i)=>[P+(W-2*P-40)*i/(pts.length-1),P+(H-2*P-14)*(1-(p.v-mn)/r)]);
+  const l=xy[xy.length-1];
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${xy.map(a=>a.join(',')).join(' ')}"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="var(--hot)"/><text x="${P}" y="${H-1}" style="font-size:12px;fill:var(--mute)">${esc(pts[0].t)}</text><text x="${W-P}" y="${H-1}" text-anchor="end" style="font-size:12px;fill:var(--mute)">${esc(pts[pts.length-1].t)}</text></svg>`;
+})};
+if(kpis.length){
+  $('kpis').innerHTML=kpis.map((k,i)=>{const p=(k.points||[]),last=p[p.length-1],prev=p[p.length-2],u=safeUrl(k.source_url);
+    const ch=last&&prev&&typeof last.v==='number'&&typeof prev.v==='number'?(last.v-prev.v):null;
+    return `<div class="kpi"><div class="lane">${esc(laneName(k.lane))}</div><div style="font-weight:500">${esc(k.label)}</div>
+    <div class="v">${last?esc(last.v.toLocaleString())+(/^[A-Za-z]{2,}/.test(k.unit||'')?' ':'')+esc(k.unit||''):'n/a'}${ch!==null?` <span class="note">${ch>=0?'+':''}${esc(Math.round(ch*100)/100)} vs prior</span>`:''}</div>
+    <div class="spark" data-i="${i}"></div><div class="note">${esc(k.note||'')} ${u?`<a href="${esc(u)}">source</a>`:''}</div></div>`}).join('');
+  const sparkRO=new ResizeObserver(drawSparks);document.querySelectorAll('.spark').forEach(e=>sparkRO.observe(e));
+}else{$('kpis').innerHTML='<p class="empty">No fresh figures today.</p>'}
+
+const quiz=D.quiz||[];
+const renderQuiz=()=>{$('quiz').innerHTML=quiz.length?quiz.map(q=>{const k=key(q.id),a=state.quiz[k];
+  return `<div class="q"><p>${esc(q.q)}</p><div class="row">${q.choices.map((c,i)=>{let cls='';if(a){if(i===q.answer)cls=' right';else if(i===a.pick)cls=' wrong'}return `<button class="btn${cls}" data-q="${esc(k)}" data-i="${i}" ${a?'disabled':''}>${esc(c)}</button>`}).join('')}</div>
+  ${a?`<p class="note" style="margin:10px 0 0;font-weight:400">${a.correct?'Correct.':'Not quite.'} ${esc(q.explain)}${q.from?` From the ${esc(q.from)} issue.`:''}</p>`:''}</div>`}).join(''):'<p class="empty">Nothing due today. Questions from this issue come back tomorrow, then at 3, 7 and 21 days.</p>'};
+
+const arch=D.archive||[];
+$('arch').innerHTML=arch.length?arch.map(a=>`<details><summary>${esc(a.date)}</summary><ul>${(a.items||[]).map(i=>{const u=safeUrl(i.url);return `<li>${u?`<a href="${esc(u)}">${esc(i.headline)}</a>`:esc(i.headline)}</li>`}).join('')}</ul></details>`).join(''):'<p class="empty">This is the first issue. Past issues collect here.</p>';
+
+const save=(id,data)=>{if(!db||!uid)return;db.collection('data/users/'+uid).doc(id).set(Object.assign({date:D.date,t:Date.now()},data)).catch(()=>{})};
+
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){const el=$('c-'+key(go.dataset.go));if(!el){state.filter='all';syncChips();renderCards()}const c=$('c-'+key(go.dataset.go));if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1400)}return}
+  const ch=e.target.closest('[data-f]');
+  if(ch){state.filter=ch.dataset.f;syncChips();renderCards();return}
+  const b=e.target.closest('[data-k]');
+  if(b&&(b.dataset.v||b.dataset.m)){const k=b.dataset.k,it=items.find(i=>key(i.id)===k),f=Object.assign({},state.fb[k]||{});
+    if(b.dataset.v){const v=+b.dataset.v;f.vote=f.vote===v?0:v}else{f.more=f.more===b.dataset.m?null:b.dataset.m}
+    state.fb[k]=f;save('fb-'+k,{kind:'fb',item:it.id,lane:it.lane,headline:it.headline,vote:f.vote||0,more:f.more||null,explore:!!it.explore});
+    b.parentElement.querySelectorAll('.btn').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.v?String((f.vote||0)===+x.dataset.v):String(f.more===x.dataset.m))});return}
+  if(b&&b.dataset.ask){ask(b.dataset.k,b.dataset.ask);return}
+  const q=e.target.closest('[data-q]');
+  if(q){const k=q.dataset.q,qq=quiz.find(x=>key(x.id)===k),pick=+q.dataset.i,correct=pick===qq.answer;
+    state.quiz[k]={pick,correct};save('quiz-'+k,{kind:'quiz',qid:qq.id,correct,pick,from:qq.from||D.date});renderQuiz()}
+});
+document.addEventListener('change',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act,it=items.find(i=>key(i.id)===k);
+  state.act[k]=a.checked;save('act-'+k,{kind:'act',item:it.id,lane:it.lane,done:a.checked,text:it.action.text})});
+const syncChips=()=>document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===state.filter)));
+
+$('focusF').addEventListener('submit',e=>{e.preventDefault();const v=$('focus').value.trim();if(!v)return;
+  if(!db||!uid){$('focusS').textContent='Saving needs you to be signed in.';return}
+  save('focus-'+D.date,{kind:'focus',text:v.slice(0,2000)});$('focusS').textContent='Saved. Tomorrow\'s issue will use it.'});
+
+let ctl=null;
+const ask=async(k,mode)=>{const it=items.find(i=>key(i.id)===k),out=document.querySelector(`[data-out="${k}"]`);if(!sample||!it)return;
+  if(ctl)ctl.abort();ctl=new AbortController();out.hidden=false;out.textContent='Thinking...';
+  const ctx=`Reader context: ${D.profile_summary||''}\n\nStory: ${it.headline}\nSummary: ${it.summary}\nSource: ${it.source&&it.source.name} ${it.source&&it.source.url}\nWhy flagged: ${it.why}`;
+  const ins=mode==='explain'?'Explain this story in plain words for a busy reader: what happened, the one concept needed to understand it, and what to watch next. Under 150 words, no headings.':'Say concretely how this story could affect the reader\'s current projects and job search, and give one or two next steps. Under 150 words, no headings.';
+  try{const r=await sample(ins+'\n\n'+ctx,{signal:ctl.signal,onText:({text})=>{out.textContent=text}});if(r.truncated)out.textContent+=' (cut short)'}
+  catch(err){if(err&&err.name==='AbortError')return;out.textContent=err&&err.code==='rate_limited'?'Too many questions for now. Try again in a minute.':'Could not get an answer here.'}};
+
+renderCards();renderQuiz();
+
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  c.use('sample').then(s=>{if(s){sample=s;document.querySelectorAll('[data-ask-row]').forEach(r=>r.hidden=false)}});
+  const [d1,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d1||!u)return;
+  uid=await u.id();if(!uid)return;db=d1;
+  db.collection('data/users/'+uid).where('date','==',D.date).onSnapshot(snap=>{
+    snap.docs.forEach(doc=>{const v=doc.data()||{},id=doc.id;
+      if(id.startsWith('fb-'))state.fb[id.slice(3)]={vote:v.vote||0,more:v.more||null};
+      else if(id.startsWith('act-'))state.act[id.slice(4)]=!!v.done;
+      else if(id.startsWith('quiz-'))state.quiz[id.slice(5)]={pick:v.pick,correct:!!v.correct};
+      else if(id.startsWith('focus-')&&!$('focus').value)$('focus').value=v.text||''});
+    renderCards();renderQuiz()},()=>{});
+})();
+}
+</script>
